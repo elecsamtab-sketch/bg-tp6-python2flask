@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD-Persons - Flask</title>
+    <!-- Le fichier CSS est dans le dossier "static" (arborescence Flask : slide 115) ;
+         url_for génère son chemin -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="table_container">
+
+        <table id="table">
+            <thead>
+                <tr>
+                    <th>N°</th>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Points</th>
+                </tr>
+            </thead>
+            <tbody>
+                {# Template Jinja : boucle for sur la liste "persons" envoyée par app.py (slides 140 et 141) #}
+                {# Une ligne <tr> est générée automatiquement pour chaque dictionnaire de la liste #}
+                {% for person in persons %}
+                <tr class="row">
+                    {# loop.index : numéro de la ligne calculé dynamiquement (1, 2, 3...) #}
+                    <td class="col_number">{{ loop.index }}</td>
+                    {# Double accolades : affichage d'une valeur du dictionnaire (slides 128 et 134) #}
+                    <td class="col_text">{{ person.nom }}</td>
+                    <td class="col_text">{{ person.prenom }}</td>
+                    <td class="col_number">{{ person.points }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Espace "Résumé" : valeurs "lignes" et "total_points" envoyées par app.py (slide 128) -->
+        <div id="container_summary">
+            <p id="p1">{{ lignes }} ligne(s)</p>
+            <p id="p2"></p>
+            <p id="p3">Total point(s)= {{ total_points }}</p>
+        </div>
+
+        <!-- Boutons de contrôle : chaque lien appelle une route Flask (slides 105 à 108) -->
+        <div id="container_btn">
+            <a class="btn-consol" href="{{ url_for('dataJson') }}">Console Tableau</a>
+            <a class="btn-del" href="{{ url_for('formDelete') }}">Supprimer</a>
+            <a class="btn-add" href="{{ url_for('formAdd') }}">Ajouter</a>
+        </div>
+    </div>
+</body>
+</html>

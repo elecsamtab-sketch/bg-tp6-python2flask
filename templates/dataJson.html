@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Données JSON</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="table_container" class="page_form">
+
+        <h2 class="form_title">Console Tableau (JSON)</h2>
+
+        <!-- Le JSON (persons, lignes, points) construit dans app.py est affiché avec les double accolades
+             (slides 128 et 134). La balise <pre> conserve l'indentation du JSON. -->
+        <pre id="json_data">{{ texte_json }}</pre>
+
+        <div id="container_btn" class="btn_center">
+            <a class="btn-cancel" href="{{ url_for('index') }}">Retour</a>
+        </div>
+    </div>
+
+    <!-- Affichage du même JSON dans la console du navigateur (comme le bouton "Console Tableau" du TP4).
+         Le filtre Jinja "tojson" injecte le texte comme chaîne JavaScript sûre. -->
+    <script>
+        console.log(JSON.parse({{ texte_json | tojson }}));
+    </script>
+</body>
+</html>
